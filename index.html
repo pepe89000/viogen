@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5, user-scalable=yes">
+    <title>Violencia de Género · IVASPE BS62</title>
+    <style>
+        /* === RESET Y FUENTES === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: #fdf2f2;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 950px;
+            width: 100%;
+            background: white;
+            border-radius: 36px 36px 28px 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            padding: 28px 22px;
+            border-top: 8px solid #c0392b;
+        }
+        /* === CABECERA === */
+        h1 {
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: #a93226;
+            letter-spacing: -0.5px;
+            margin-bottom: 6px;
+        }
+        .badge {
+            background: linear-gradient(145deg, #c0392b, #a93226);
+            color: white;
+            padding: 14px 22px;
+            border-radius: 60px;
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+            box-shadow: 0 6px 0 #641e16;
+        }
+        .progreso-card {
+            background: #fdedec;
+            padding: 20px;
+            border-radius: 30px;
+            margin: 25px 0 20px;
+            border: 1px solid #f5b7b1;
+        }
+        .progreso-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            color: #a93226;
+            margin-bottom: 10px;
+        }
+        .barra-fondo {
+            background: #f5b7b1;
+            height: 16px;
+            border-radius: 40px;
+            overflow: hidden;
+        }
+        .barra-llena {
+            background: #27ae60;
+            height: 16px;
+            width: 0%;
+            border-radius: 40px;
+            transition: width 0.35s;
+        }
+        /* === TARJETAS DE PREGUNTA === */
+        .question-box {
+            background: white;
+            border: 1.5px solid #f5b7b1;
+            border-radius: 28px;
+            padding: 24px 22px;
+            margin-bottom: 28px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+        }
+        .q-header {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 20px;
+            background: #fdedec;
+            padding: 12px 18px;
+            border-radius: 40px;
+        }
+        .q-num {
+            background: #c0392b;
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-right: 18px;
+            flex-shrink: 0;
+        }
+        .q-text {
+            font-weight: 700;
+            font-size: 1.08rem;
+            color: #7b241c;
+        }
+        .opciones {
+            margin-left: 12px;
+        }
+        .opcion {
+            display: flex;
+            align-items: baseline;
+            background: #fff5f5;
+            padding: 16px 20px;
+            margin-bottom: 12px;
+            border-radius: 22px;
+            border: 1.5px solid transparent;
+            transition: 0.15s;
+            cursor: pointer;
+        }
+        .opcion:hover {
+            background: #fadbd8;
+            border-color: #e6b0aa;
+        }
+        .opcion.selected {
+            background: #f5b7b1;
+            border: 2.2px solid #c0392b;
+        }
+        .opcion input[type="radio"] {
+            margin-right: 18px;
+            transform: scale(1.25);
+            accent-color: #c0392b;
+            flex-shrink: 0;
+        }
+        .option-text {
+            font-size: 1rem;
+            color: #4a235a;
+            line-height: 1.45;
+        }
+        /* === BOTONES GRANDES TÁCTILES === */
+        .acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin: 40px 0 20px;
+        }
+        .btn {
+            border: none;
+            padding: 18px 25px;
+            border-radius: 100px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: white;
+            border: 2px solid transparent;
+            transition: 0.2s;
+            flex: 1 1 200px;
+            cursor: pointer;
+        }
+        .btn-corregir {
+            background: #27ae60;
+            color: white;
+            box-shadow: 0 7px 0 #1e8f4a;
+        }
+        .btn-corregir:active { transform: translateY(4px); box-shadow: 0 3px 0 #1e8f4a; }
+        .btn-revisar {
+            background: #c0392b;
+            color: white;
+            box-shadow: 0 7px 0 #a93226;
+        }
+        .btn-revisar:active { transform: translateY(4px); box-shadow: 0 3px 0 #a93226; }
+        .btn-reiniciar {
+            background: #e74c3c;
+            color: white;
+            box-shadow: 0 7px 0 #c0392b;
+        }
+        .btn-reiniciar:active { transform: translateY(4px); box-shadow: 0 3px 0 #c0392b; }
+
+        /* === PANEL DE RESULTADOS === */
+        .resultados {
+            background: #fefdf6;
+            border-left: 12px solid #c0392b;
+            border-radius: 28px;
+            padding: 28px 22px;
+            margin-top: 30px;
+            display: none;
+        }
+        .puntuacion {
+            background: #c0392b;
+            color: white;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-weight: 700;
+        }
+        .puntuacion span {
+            font-size: 3.5rem;
+            line-height: 1;
+        }
+        .review-item {
+            background: white;
+            border-radius: 22px;
+            padding: 22px;
+            margin-top: 20px;
+            border-left: 8px solid;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+        }
+        .review-correct { border-left-color: #27ae60; background: #ebfff1; }
+        .review-incorrect { border-left-color: #c0392b; background: #ffeceb; }
+        .review-unanswered { border-left-color: #f39c12; background: #fff5e2; }
+        .correct { color: #27ae60; font-weight: 700; }
+        .incorrect { color: #c0392b; font-weight: 700; }
+        .unanswered { color: #f39c12; font-weight: 700; }
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #5e727c;
+            border-top: 1px solid #f5b7b1;
+            padding-top: 20px;
+            font-size: 0.95rem;
+        }
+        /* === MÓVIL EXTRA === */
+        @media (max-width: 550px) {
+            .container { padding: 20px 14px; }
+            .q-num { width: 40px; height: 40px; font-size: 1.25rem; }
+            .opcion { padding: 14px; }
+            .btn { font-size: 1rem; padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- CABECERA -->
+    <div style="text-align: center;">
+        <h1>🚺 IVASPE 62</h1>
+        <div class="badge">VIOLENCIA DE GÉNERO · 24 PREGUNTAS</div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progreso-card">
+        <div class="progreso-header">
+            <span id="respondidas">0</span> / 24 contestadas
+            <span id="porcentaje">0%</span>
+        </div>
+        <div class="barra-fondo">
+            <div class="barra-llena" id="barraProgreso"></div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR DE PREGUNTAS (se genera con JS) -->
+    <div id="listaPreguntas"></div>
+
+    <!-- BOTONES PRINCIPALES -->
+    <div class="acciones">
+        <button class="btn btn-corregir" id="btnCorregir">✅ CORREGIR</button>
+        <button class="btn btn-revisar" id="btnRevisar">🔍 VER RESPUESTAS</button>
+        <button class="btn btn-reiniciar" id="btnReiniciar">🔄 REINICIAR</button>
+    </div>
+
+    <!-- PANEL DE RESULTADOS Y REVISIÓN -->
+    <div class="resultados" id="panelResultados">
+        <div class="puntuacion">
+            <span id="aciertosNum">0</span>
+            <span style="font-size:1.3rem;">/24</span>
+        </div>
+        <div id="revisionHTML"></div>
+    </div>
+
+    <footer>
+        <p>📘 Violencia de Género · 1er Parcial · Basado en negritas del documento oficial</p>
+    </footer>
+</div>
+
+<script>
+    // -------------------------------------------------------------
+    //  BASE DE DATOS: 24 PREGUNTAS DE VIOLENCIA DE GÉNERO (VO)
+    //  RESPUESTA CORRECTA = LA QUE APARECE EN NEGRITA EN EL TEXTO
+    // -------------------------------------------------------------
+    const preguntas = [
+        {
+            id: "VO1",
+            texto: "1. Quién puede solicitar la orden de protección",
+            opciones: [
+                "a) Solo de oficio el juez",
+                "b) Solo de oficio el Fiscal",
+                "c) Solo de oficio la Víctima",
+                "d) Ninguna es correcta"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO2",
+            texto: "2. Una orden de protección puede contener:",
+            opciones: [
+                "a) Civiles",
+                "b) Contenciosas",
+                "c) Penales",
+                "d) A y C son correctas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO3",
+            texto: "3. El sistema de seguimiento integral (VIOGEN) es responsabilidad de:",
+            opciones: [
+                "a) FFCCSS",
+                "b) Ministerio de Sanidad",
+                "c) Ministerio de Interior",
+                "d) Administración de Justicia"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "VO4",
+            texto: "4. El JVSM competente para conocer de las denuncias interpuestas por VIOGEN será:",
+            opciones: [
+                "A. Domicilio víctima",
+                "B. Lugar de los hechos",
+                "C. Domicilio del autor",
+                "D. Ninguna es correcta"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "VO5",
+            texto: "5. Si la víctima de un delito de malos tratos tiene 16 años y su agresor 25 ¿Qué juzgado es competente para conocer?",
+            opciones: [
+                "a) El juez del juzgado de VDG del domicilio de la víctima.",
+                "b) El juez de menores del domicilio de la víctima.",
+                "c) El juez del juzgado de VDG del lugar donde se encuentre privado de libertad.",
+                "d) El juez del juzgado de lo penal."
+            ],
+            correcta: "a"
+        },
+        {
+            id: "VO6",
+            texto: "6. Las mujeres extranjeras en situación irregular que sean víctimas de viogen:",
+            opciones: [
+                "a) Podrán solicitar una autorización de residencia y trabajo por circunstancias excepcionales a partir de que tengan orden de protección en vigor o informe del MF, y también podrá solicitar autorización de residencia por circunstancias excepcionales para sus hijos menores de edad o discapacitados",
+                "b) Podrán solicitar una autorización de residencia y trabajo por circunstancias excepcionales a partir de orden en vigor, pero NO para sus hijos",
+                "c) En caso de que el procedimiento penal concluya sin demostrar la conclusión de viogen ya no se incoará el procedimiento sancionador",
+                "d) NO podrá solicitar una autorización de residencia y trabajo por circunstancias excepcionales, sino por motivos humanitarios"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "VO7",
+            texto: "7. Actuación con la víctima",
+            opciones: [
+                "a) Se protegerá la integridad física y privacidad e intimidad de la víctima, separando víctima de agresor y se solicita siempre asistencia facultativa",
+                "b) Se recaban datos",
+                "c) Se le informa",
+                "d) Todas correctas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO8",
+            texto: "8. En relación con la atención de la víctima señale la INCORRECTA",
+            opciones: [
+                "a) Solicitar reconocimiento médico SOLAMENTE cuando hay lesiones visibles",
+                "b) Proporcionar información y asesoramiento",
+                "c) Acompañar a la víctima al reconocimiento",
+                "d) Separar a víctima y agresor"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "VO9",
+            texto: "9. En aquellos casos en que víctima denuncia una agresión por parte de su pareja que la ha amenazado con un arma de fuego ¿Cómo se procederá?:",
+            opciones: [
+                "a) Se da cuenta a autoridad gubernativa, revocación licencia armas",
+                "b) Mandamiento entrada y registro para intervención",
+                "c) Entrega del arma",
+                "d) Todas correctas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO10",
+            texto: "10. Intervención policial a seguir en viogen en el lugar de los hechos, señale la INCORRECTA:",
+            opciones: [
+                "a) Proteger a la víctima",
+                "b) Recoger indicios",
+                "c) En caso de contradicción en las declaraciones entre víctima y agresor debe recurrirse al careo entre ambos",
+                "d) Separar a víctima y agresor"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "VO11",
+            texto: "11. En cuanto al lugar de los hechos los policías actuantes tendrán en cuenta:",
+            opciones: [
+                "a) Recoger todos los objetos del delito y hacer entrega en la comisaría",
+                "b) No es necesario observar el lugar de la agresión, simplemente esperar",
+                "c) El lugar de los hechos es secundario, la inspección ocular carece de importancia en este tipo de delitos",
+                "d) La protección y aseguramiento de indicios"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO12",
+            texto: "12. El tipo básico del art. 153.2 CP, NO se aplica a (= NO es VIODOMESTICA):",
+            opciones: [
+                "a) Quien sea o haya sido su cónyuge",
+                "b) Sujeto activo hombre y sujeto pasivo mujer = VIOGEN",
+                "c) Persona que haya estado ligada por análoga relación de afectividad",
+                "d) Todas son correctas"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "VO13",
+            texto: "13. El bien jurídico protegido en el delito de malos tratos habituales del art. 173.2",
+            opciones: [
+                "a) La integridad moral",
+                "b) La libertad",
+                "c) La paz familiar",
+                "d) La igualdad"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "VO14",
+            texto: "14. En el concepto de VIOGEN el sujeto pasivo debe ser",
+            opciones: [
+                "a) Los descendientes de la víctima",
+                "b) La persona ligada a él con una relación de afectividad, aún sin convivencia",
+                "c) Los hermanos y descendientes en el caso de que haya convivencia",
+                "d) Ninguna de las respuestas anteriores es correcta"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "VO15",
+            texto: "15. Con el fin de apoyar y estimular a la víctima en el proceso de toma de decisiones, es importante:",
+            opciones: [
+                "a) Escuchar demostrando desinterés hacia los problemas",
+                "b) Aplicar un protocolo estandarizado a todas las víctimas",
+                "c) Proporcionar información a la víctima sobre los recursos disponibles",
+                "d) Actitud distante con la víctima"
+            ],
+            correcta: "c"
+        },
+        {
+            id: "VO16",
+            texto: "16. Dentro de la normativa aplicable la LO que aborda los casos de VIOGEN de manera integral y desde una perspectiva disciplinar",
+            opciones: [
+                "a) LO 1/2004, de 28 de diciembre, de medidas de protección integral contra la violencia de género",
+                "b) LO 4/2015 de Protección de la Seguridad Ciudadana",
+                "c) Ley 35/1995 de ayudas a víctimas",
+                "d) Ley 4/2000 de Extranjería"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "VO17",
+            texto: "17. En cuanto al perfil del agresor por VIOGEN",
+            opciones: [
+                "a) Dificultad en expresar sus sentimientos",
+                "b) Emocionalmente aislados",
+                "c) Tiene imagen de...",
+                "d) NO existe un perfil social y psicológico"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO18",
+            texto: "18. Las penas se verán agravadas en VIOGEN",
+            opciones: [
+                "a) Cuando se perpetre utilizando armas",
+                "b) En presencia de menores pertenecientes al núcleo de convivencia familiar",
+                "c) En el domicilio de la víctima o quebrantando pena o medida cautelar",
+                "d) Todas son correctas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO19",
+            texto: "19. Paco y Luisa casados desde hace 2 años tienen una discusión durante la cual Luisa golpea a Paco en la cara, ¿se podría detener a Luisa?",
+            opciones: [
+                "a) No, porque es violencia de género",
+                "b) Sí, puesto que la conducta de Luisa se encuentra tipificada en el art. 153.2 CP",
+                "c) No, porque no hay lesiones graves",
+                "d) Solo si Paco presenta denuncia"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "VO20",
+            texto: "20. La instrucción 5/2021, de la SES por la que se establece el primer contacto policial con la víctima de VIOGEN en situación de desprotección, más conocido como...",
+            opciones: [
+                "a) Protocolo Violeta",
+                "b) Protocolo CERO",
+                "c) Protocolo VIOGEN",
+                "d) Protocolo de Protección"
+            ],
+            correcta: "b"
+        },
+        {
+            id: "VO21",
+            texto: "21. La VIOGEN a la que se refiere la LO 1/2004, NO incluye como VIOGEN",
+            opciones: [
+                "a) Agresiones a la libertad sexual",
+                "b) Amenazas",
+                "c) Coacciones",
+                "d) Privación legal de libertad"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO22",
+            texto: "22. De acuerdo con lo establecido en la LO 1/2004, señala la INCORRECTA",
+            opciones: [
+                "a) A las trabajadoras por cuenta propia víctimas de VIOGEN que cesen en su actividad para hacer efectiva su protección o su derecho a la asistencia social integral NO se les suspenderá la obligación de cotización durante un periodo de 6 meses.",
+                "b) Se suspenderá la obligación de cotización durante un periodo de 6 meses",
+                "c) Tienen derecho a asistencia jurídica gratuita",
+                "d) Se considera violencia de género cualquier acto de violencia física o psicológica"
+            ],
+            correcta: "a"
+        },
+        {
+            id: "VO23",
+            texto: "23. La LO 1/2004, creó los siguientes órganos:",
+            opciones: [
+                "a) Delegación especial del gobierno para la VIOGEN",
+                "b) Los Juzgados de violencia contra la mujer",
+                "c) El Observatorio estatal de violencia contra la mujer",
+                "d) Todas son correctas"
+            ],
+            correcta: "d"
+        },
+        {
+            id: "VO24",
+            texto: "24. La LO de medidas de protección integral contra la violencia de género puede ser solicitada por:",
+            opciones: [
+                "a) La propia víctima",
+                "b) Ministerio Fiscal",
+                "c) Juez de Oficio",
+                "d) Todas correctas"
+            ],
+            correcta: "d"
+        }
+    ];
+
+    // -------------------------------
+    //  LÓGICA DE LA APLICACIÓN
+    // -------------------------------
+    const totalPreg = preguntas.length;
+    let respuestasUsuario = {};
+
+    // Inicializa respuestas a null
+    function inicializarRespuestas() {
+        preguntas.forEach(p => respuestasUsuario[p.id] = null);
+    }
+    inicializarRespuestas();
+
+    // Renderiza todas las preguntas en el DOM
+    function renderPreguntas() {
+        const contenedor = document.getElementById('listaPreguntas');
+        contenedor.innerHTML = '';
+
+        preguntas.forEach((p, idx) => {
+            const divQ = document.createElement('div');
+            divQ.className = 'question-box';
+
+            // Cabecera con número
+            const header = document.createElement('div');
+            header.className = 'q-header';
+            header.innerHTML = `<span class="q-num">${idx+1}</span>
+                                <span class="q-text">${p.texto}</span>`;
+            divQ.appendChild(header);
+
+            // Opciones
+            const opcionesDiv = document.createElement('div');
+            opcionesDiv.className = 'opciones';
+
+            p.opciones.forEach((opt, optIndex) => {
+                const letra = String.fromCharCode(97 + optIndex);
+                const optDiv = document.createElement('div');
+                optDiv.className = 'opcion';
+                optDiv.id = `opc-${p.id}-${letra}`;
+
+                const label = document.createElement('label');
+                label.style.display = 'flex';
+                label.style.width = '100%';
+                label.style.alignItems = 'flex-start';
+
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = p.id;
+                radio.value = letra;
+                radio.dataset.preguntaId = p.id;
+
+                const spanOpt = document.createElement('span');
+                spanOpt.className = 'option-text';
+                spanOpt.innerText = opt;
+
+                label.appendChild(radio);
+                label.appendChild(spanOpt);
+                optDiv.appendChild(label);
+                opcionesDiv.appendChild(optDiv);
+            });
+            divQ.appendChild(opcionesDiv);
+            contenedor.appendChild(divQ);
+        });
+    }
+
+    // Actualiza barra de progreso
+    function actualizarProgreso() {
+        let contestadas = Object.values(respuestasUsuario).filter(r => r !== null).length;
+        let porcent = (contestadas / totalPreg) * 100;
+        document.getElementById('respondidas').innerText = contestadas;
+        document.getElementById('porcentaje').innerText = Math.round(porcent) + '%';
+        document.getElementById('barraProgreso').style.width = porcent + '%';
+    }
+
+    // Escucha cambios en los radios
+    function escucharRadios() {
+        document.addEventListener('change', function(e) {
+            if (e.target.type === 'radio') {
+                const pregId = e.target.dataset.preguntaId;
+                const valor = e.target.value;
+                respuestasUsuario[pregId] = valor;
+
+                document.querySelectorAll(`input[name="${pregId}"]`).forEach(input => {
+                    const padre = input.closest('.opcion');
+                    if (padre) padre.classList.remove('selected');
+                });
+                const opcionSel = e.target.closest('.opcion');
+                if (opcionSel) opcionSel.classList.add('selected');
+
+                actualizarProgreso();
+            }
+        });
+    }
+
+    // Corregir: calcula aciertos
+    function corregirExamen() {
+        let aciertos = 0, fallos = 0, nulas = 0;
+        preguntas.forEach(p => {
+            const userResp = respuestasUsuario[p.id];
+            if (!userResp) nulas++;
+            else if (userResp === p.correcta) aciertos++;
+            else fallos++;
+        });
+        return { aciertos, fallos, nulas };
+    }
+
+    // Muestra resultados y revisión detallada
+    function mostrarResultados() {
+        const res = corregirExamen();
+        document.getElementById('aciertosNum').innerText = res.aciertos;
+        document.getElementById('panelResultados').style.display = 'block';
+
+        let htmlRevision = '<h3 style="margin-bottom:16px;color:#a93226;">📋 REVISIÓN DETALLADA</h3>';
+        preguntas.forEach((p, idx) => {
+            const user = respuestasUsuario[p.id];
+            const esCorrecto = user === p.correcta;
+            let claseEstado = 'review-unanswered';
+            let textoEstado = '⏳ Sin responder';
+            if (user) {
+                if (esCorrecto) { claseEstado = 'review-correct'; textoEstado = '✅ Correcta'; }
+                else { claseEstado = 'review-incorrect'; textoEstado = '❌ Incorrecta'; }
+            }
+            const idxCorrecta = p.correcta.charCodeAt(0) - 97;
+            const textCorrecto = p.opciones[idxCorrecta] || '';
+
+            let textUsuario = 'No respondida';
+            if (user) {
+                const idxUser = user.charCodeAt(0) - 97;
+                textUsuario = p.opciones[idxUser] || user;
+            }
+
+            htmlRevision += `<div class="review-item ${claseEstado}">
+                <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem;">${idx+1}. ${p.texto}</strong>
+                    <span style="font-weight:700;">${textoEstado}</span>
+                </div>
+                <div style="margin-top:12px; padding-left:6px;">
+                    <div><span style="font-weight:600;">Tu respuesta:</span> ${textUsuario}</div>
+                    <div><span style="font-weight:600; color:#c0392b;">Correcta:</span> ${textCorrecto}</div>
+                </div>
+            </div>`;
+        });
+        document.getElementById('revisionHTML').innerHTML = htmlRevision;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reiniciar todo
+    function reiniciarExamen() {
+        inicializarRespuestas();
+        document.querySelectorAll('input[type="radio"]').forEach(r => {
+            r.checked = false;
+            const optPadre = r.closest('.opcion');
+            if (optPadre) optPadre.classList.remove('selected');
+        });
+        document.getElementById('panelResultados').style.display = 'none';
+        actualizarProgreso();
+    }
+
+    // Modo revisión
+    function modoRevision() {
+        mostrarResultados();
+    }
+
+    // INICIALIZAR
+    function iniciarApp() {
+        renderPreguntas();
+        escucharRadios();
+        actualizarProgreso();
+
+        document.getElementById('btnCorregir').addEventListener('click', mostrarResultados);
+        document.getElementById('btnReiniciar').addEventListener('click', reiniciarExamen);
+        document.getElementById('btnRevisar').addEventListener('click', modoRevision);
+    }
+
+    window.addEventListener('DOMContentLoaded', iniciarApp);
+</script>
+</body>
+</html>
